@@ -23,8 +23,8 @@
 <h2>Chọn bản JDK nào</h2>
 <p>Có nhiều nhà cung cấp bản build JDK (đều tuân theo cùng chuẩn OpenJDK): Oracle JDK, Eclipse
 Temurin (Adoptium), Amazon Corretto, Azul Zulu... Với người mới học, khác biệt giữa các bản build
-gần như không ảnh hưởng gì. Sách này khuyến nghị <strong>Eclipse Temurin 21 (LTS)</strong> vì miễn phí hoàn
-toàn cho mọi mục đích sử dụng (kể cả thương mại) và không yêu cầu tài khoản để tải.</p>
+gần như không ảnh hưởng gì. Sách dùng <strong>Eclipse Temurin 21 (LTS)</strong> làm lựa chọn mặc định để bám đúng mốc ví dụ. Java 25 là
+LTS mới hơn; xem ghi chú tương thích ở Chương 1. Tải bản cập nhật mới nhất của dòng JDK bạn chọn.</p>
 <ul>
 <li>Trang tải: <a href="https://adoptium.net">adoptium.net</a> → chọn <strong>Version 21 (LTS)</strong>, đúng hệ điều hành
 và kiến trúc CPU (x64 hoặc ARM64) của máy bạn.</li>
@@ -32,7 +32,7 @@ và kiến trúc CPU (x64 hoặc ARM64) của máy bạn.</li>
 <h2>Cài đặt theo hệ điều hành</h2>
 <h3>Windows</h3>
 <ol>
-<li>Tải file <code>.msi</code> từ Adoptium cho Windows x64.</li>
+<li>Tải file <code>.msi</code> đúng kiến trúc Windows của máy (x64 hoặc ARM64 nếu có) từ Adoptium.</li>
 <li>Chạy trình cài đặt, ở bước tuỳ chọn (Custom Setup) đảm bảo bật <strong>&quot;Set JAVA_HOME variable&quot;</strong> và
 <strong>&quot;Add to PATH&quot;</strong> — hai tuỳ chọn này giúp bạn không phải tự cấu hình biến môi trường tay.</li>
 <li>Mở lại <strong>PowerShell hoặc Command Prompt mới</strong> (bắt buộc mở cửa sổ mới để nạp biến môi trường
@@ -50,6 +50,7 @@ sau đó thêm <code>%JAVA_HOME%\bin</code> vào biến <code>Path</code>. Mở 
 <p>Cách đơn giản nhất là dùng <a href="https://brew.sh">Homebrew</a>:</p>
 <pre class="hljs"><code>brew install --cask temurin@21
 java -version
+javac -version
 </code></pre>
 <p>Nếu chưa có Homebrew, tải file <code>.pkg</code> từ Adoptium và chạy trình cài đặt như ứng dụng macOS thông
 thường.</p>
@@ -57,8 +58,9 @@ thường.</p>
 <pre class="hljs"><code>sudo apt update
 sudo apt install temurin-21-jdk
 java -version
+javac -version
 </code></pre>
-<p>Nếu package <code>temurin-21-jdk</code> không có sẵn trong repository mặc định, làm theo hướng dẫn thêm
+<p>Lệnh trên giả định đã <a href="https://adoptium.net/installation/linux/">thêm kho gói Adoptium</a>. Nếu package <code>temurin-21-jdk</code> không có sẵn trong repository mặc định, làm theo hướng dẫn thêm
 repository của Adoptium tại trang tải, hoặc tải file <code>.tar.gz</code> và giải nén thủ công, thêm đường
 dẫn vào <code>PATH</code>.</p>
 <h2><code>PATH</code> và <code>JAVA_HOME</code> là gì?</h2>
@@ -79,7 +81,7 @@ biến nhất:</p>
 <thead>
 <tr>
 <th></th>
-<th>IntelliJ IDEA Community</th>
+<th>IntelliJ IDEA (tính năng miễn phí)</th>
 <th>VS Code + Extension Pack for Java</th>
 </tr>
 </thead>
@@ -101,19 +103,28 @@ biến nhất:</p>
 </tr>
 </tbody>
 </table>
-<p>Sách này minh hoạ bằng <strong>IntelliJ IDEA Community Edition</strong> (miễn phí, tải tại
-<a href="https://www.jetbrains.com/idea/download">jetbrains.com/idea</a>) vì đây là công cụ phổ biến nhất
-trong môi trường làm việc Java thực tế — nhưng mọi ví dụ trong sách đều chạy được bằng dòng lệnh
-thuần (<code>javac</code>/<code>java</code>) nếu bạn chọn dùng VS Code hoặc trình soạn thảo khác.</p>
-<p>Cài đặt IntelliJ IDEA Community: tải trình cài đặt cho hệ điều hành của bạn, chạy theo mặc định.
+<p>Sách minh họa bằng phần tính năng miễn phí của <strong>IntelliJ IDEA</strong>. Từ 2025.3, JetBrains chuyển
+sang <a href="https://blog.jetbrains.com/idea/2025/07/intellij-idea-unified-distribution-plan/">một bộ cài chung</a>;
+không cần tìm bộ cài “Community Edition” riêng cho bản mới. Tải tại
+<a href="https://www.jetbrains.com/idea/download">jetbrains.com/idea</a>; không cần mua Ultimate cho bài Java cơ bản.</p>
+<p>Tải bộ cài đúng hệ điều hành, chạy theo mặc định.
 Không cần cấu hình gì thêm — IntelliJ sẽ tự phát hiện JDK đã cài ở bước trên khi bạn tạo project
 mới (Chương 4 sẽ hướng dẫn tạo project đầu tiên trong IDE).</p>
+<h2>Tự kiểm: chạy ví dụ có sẵn trước khi tạo project</h2>
+<p>Nếu đang đứng ở <strong>thư mục gốc của repo sách</strong> (nơi có thư mục <code>code</code>), không cần mở IDE:</p>
+<pre class="hljs"><code>cd code/ch03-hello-world
+java HelloWorld.java
+</code></pre>
+<p>Bạn sẽ thấy <code>Xin chao, Java!</code>. Lệnh chạy trực tiếp file nguồn được hỗ trợ từ Java 11. Chương 3
+sẽ làm lại bằng hai bước <code>javac</code> rồi <code>java</code>, để thấy file <code>.class</code> nằm ở đâu. Nếu lệnh báo không
+tìm thấy file, chạy <code>dir</code> (PowerShell) hoặc <code>ls</code> (macOS/Linux) và kiểm tra <code>HelloWorld.java</code>
+có trong thư mục hiện tại hay không.</p>
 <h2>Bài tập</h2>
 <ol>
 <li>Cài JDK 21 theo hướng dẫn ở trên, chạy <code>java -version</code> và <code>javac -version</code>, chụp lại kết quả.</li>
 <li>Tìm trên máy bạn thư mục JDK vừa cài nằm ở đâu (đường dẫn cụ thể), xác nhận đó chính là giá trị
 nên gán cho <code>JAVA_HOME</code>.</li>
-<li>Cài IntelliJ IDEA Community (hoặc VS Code + Extension Pack for Java nếu bạn thích công cụ nhẹ
+<li>Cài IntelliJ IDEA (tính năng miễn phí) (hoặc VS Code + Extension Pack for Java nếu bạn thích công cụ nhẹ
 hơn).</li>
 </ol>
 <h2>Lỗi thường gặp</h2>

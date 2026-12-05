@@ -40,8 +40,8 @@ platform thread cho tình huống này thường <strong>không khả thi</stron
 virtualThread.join();
 </code></pre>
 <p><strong>Virtual thread</strong> (Java 21+, chính thức ổn định) là một loại thread <strong>do JVM tự quản lý</strong>, không
-ánh xạ trực tiếp 1-1 với thread hệ điều hành. JVM có thể tạo ra <strong>hàng triệu</strong> virtual thread mà
-không gặp vấn đề tài nguyên như platform thread, vì nhiều virtual thread <strong>chia sẻ chung</strong> một số
+ánh xạ trực tiếp 1-1 với thread hệ điều hành. JVM có thể quản lý nhiều virtual thread hơn platform thread trong một số tải, vì nhiều virtual
+thread <strong>chia sẻ chung</strong> một số
 lượng nhỏ platform thread thực sự bên dưới — khi một virtual thread đang <strong>chờ</strong> (ví dụ chờ I/O),
 JVM &quot;gỡ&quot; nó khỏi platform thread bên dưới, để platform thread đó rảnh ra phục vụ virtual thread
 khác đang cần chạy, rồi &quot;gắn lại&quot; khi virtual thread ban đầu có việc để tiếp tục.</p>
@@ -59,7 +59,9 @@ virtual thread: bạn không cần học lại mô hình lập trình mới.</p>
 <p>Khác với <code>Executors.newFixedThreadPool(4)</code> ở Chương 39 (giới hạn cố định số lượng thread thực sự
 được tạo), <code>newVirtualThreadPerTaskExecutor()</code> tạo <strong>một virtual thread mới cho mỗi tác vụ</strong>, không
 giới hạn số lượng cố định — vì virtual thread &quot;rẻ&quot; hơn platform thread rất nhiều, cách tiếp cận này
-khả thi ở quy mô hàng chục nghìn tác vụ đồng thời mà <code>newFixedThreadPool</code> không đáp ứng nổi.</p>
+có thể giảm thời gian xếp hàng trong bài mô phỏng. Fixed thread pool vẫn xử lý được các tác vụ,
+nhưng giới hạn số việc đang chạy. Với ứng dụng thật, vẫn phải giới hạn kết nối DB, số request
+đồng thời đến dịch vụ khác và bộ nhớ; một virtual thread không làm DB có thêm kết nối.</p>
 <p>Từ Java 19, <code>ExecutorService</code> cũng implements <code>AutoCloseable</code> (Chương 21) — dùng được trong
 <code>try-with-resources</code>, tự động chờ mọi tác vụ đã nộp hoàn thành rồi mới đóng pool khi ra khỏi khối
 <code>try</code>, không cần tự gọi <code>shutdown()</code>/<code>awaitTermination()</code> tường minh như Chương 39.</p>
@@ -96,10 +98,11 @@ mong đợi, vì giới hạn thực sự nằm ở số lõi CPU, không phải
 <li><strong>Chạy code Chương này trên Java cũ hơn 21</strong> — <code>Thread.ofVirtual()</code> và
 <code>newVirtualThreadPerTaskExecutor()</code> không tồn tại ở các bản Java cũ hơn, lỗi biên dịch
 <code>cannot find symbol</code>. Xác nhận <code>java -version</code> cho ra bản 21 trở lên trước khi chạy.</li>
-<li><strong>Đồng bộ hoá (<code>synchronized</code>, Chương 38) quá rộng trên virtual thread trong khối lượng lớn</strong> —
-một số kỹ thuật đồng bộ hoá cũ có thể làm giảm bớt lợi ích của virtual thread trong tình huống cụ
-thể (chi tiết kỹ thuật sâu, nằm ngoài phạm vi sách nhập môn — chỉ cần biết đây là điều cần lưu ý
-khi làm việc ở quy mô rất lớn trong thực tế).</li>
+<li><strong>Nhầm giới hạn của Java 21 với Java mới hơn.</strong> Trên Java 21, nếu virtual thread thực hiện thao
+tác chặn khi đang giữ monitor <code>synchronized</code>, nó có thể giữ luôn carrier thread (<em>pinning</em>).
+Từ Java 24, <a href="https://openjdk.org/jeps/491">JEP 491</a> bỏ phần lớn pinning do monitor; các trường
+hợp liên quan đến native code vẫn có thể pin. Đừng thay khóa một cách máy móc. Đo lại trên
+đúng JDK đích, và đừng giữ khóa lâu qua thao tác I/O nếu có thể thu hẹp phạm vi khóa.</li>
 <li><strong>Tưởng virtual thread thay thế hoàn toàn <code>ExecutorService</code>/<code>CompletableFuture</code> (Chương 39)</strong> —
 virtual thread là một <strong>loại thread mới</strong>, vẫn dùng chung với các API đã học ở Chương 39, không
 phải một mô hình lập trình hoàn toàn khác cần học lại từ đầu.</li>

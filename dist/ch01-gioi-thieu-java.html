@@ -76,9 +76,9 @@ chạy code. Chương 2 sẽ hướng dẫn cài đặt cụ thể.</p>
 <p>Khác với ngôn ngữ biên dịch trực tiếp ra mã máy (như C/C++, biên dịch ra file <code>.exe</code> chỉ chạy được
 trên đúng hệ điều hành đã biên dịch), Java biên dịch ra <strong>bytecode</strong> — một dạng mã trung gian độc
 lập hệ điều hành. Chính JVM (khác nhau theo từng OS) mới là thứ chuyển bytecode thành lệnh máy thực
-sự tại thời điểm chạy. Đánh đổi: Java thường chạy chậm hơn một chút so với code biên dịch thẳng ra
-máy (dù JVM hiện đại có JIT compiler tối ưu hoá rất mạnh), nhưng đổi lại bạn không phải biên dịch
-lại code cho từng hệ điều hành.</p>
+sự tại thời điểm chạy. Đánh đổi: Java cần một JVM tương thích trên mỗi hệ điều hành. Chương trình nhỏ có thể tốn thời gian khởi động
+và làm nóng JIT; hiệu năng sau khi chạy ổn định phụ thuộc bài toán, cấu hình và cách đo. Không thể
+xếp Java và C/C++ nhanh chậm chỉ dựa trên cách biên dịch.</p>
 <h2>Hệ sinh thái Java</h2>
 <ul>
 <li><strong>Java SE (Standard Edition)</strong> — bộ nền tảng cơ bản, dùng cho ứng dụng desktop/console. Đây là
@@ -91,13 +91,14 @@ tảng bắt buộc trước khi học Jakarta EE hay Spring Framework).</li>
 <strong>Gradle</strong> (quản lý build &amp; dependency — sẽ học ở Phần 9), <strong>JUnit</strong> (kiểm thử — Phần 9).</li>
 </ul>
 <h2>Phiên bản Java và bản LTS</h2>
-<p>Java phát hành phiên bản mới mỗi 6 tháng, nhưng không phải bản nào cũng đáng dùng lâu dài. Oracle
-đánh dấu một số bản là <strong>LTS (Long-Term Support)</strong> — được hỗ trợ và vá lỗi trong nhiều năm, phù hợp
-để học và dùng trong dự án thật. Các bản LTS gần đây: Java 8, 11, 17, 21.</p>
-<p>Sách này dùng <strong>Java 21 (LTS)</strong> làm chuẩn cho toàn bộ code mẫu, vì đây là bản LTS mới nhất tại thời
-điểm biên soạn, có đầy đủ các tính năng hiện đại sẽ học ở Phần 6 (record, pattern matching, virtual
-thread...). Những chương dùng tính năng chỉ có ở Java 21 sẽ ghi chú rõ để bạn biết nếu đang dùng
-bản cũ hơn (ví dụ Java 8 hoặc Java 17) thì phần nào không chạy được.</p>
+<p><strong>Mốc rà soát: 05/12/2026.</strong> Java 25 là bản LTS mới hơn theo
+<a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html">lộ trình Java SE của Oracle</a>;
+thời hạn hỗ trợ và điều kiện phân phối cụ thể còn tùy bản build và nhà cung cấp.</p>
+<p><strong>Các bài trong sách vẫn lấy Java 21 LTS làm mốc.</strong> Nếu bạn cài mới chỉ để học theo sách, dùng bản
+JDK 21 đã cập nhật để lời giải và ví dụ khớp nhau. Nếu máy đã có JDK 25, không cần hạ ngay: thử
+ví dụ đầu tiên ở Chương 2; với nhiều bài Java thuần, có thể dùng <code>javac --release 21</code> để buộc trình
+biên dịch kiểm theo API và mức ngôn ngữ Java 21. Điều đó không thay thế việc kiểm từng bài Maven,
+Gradle hoặc thư viện trên JDK bạn đang dùng.</p>
 <h2>Bài tập</h2>
 <ol>
 <li>Tự giải thích lại bằng lời của bạn (không nhìn sách): sự khác nhau giữa JDK, JRE, JVM là gì?

@@ -16,6 +16,18 @@ kèm code mẫu chạy được cho từng chương.
 > (kế hoạch sau, chưa bắt đầu)** sẽ viết về **Java J2EE/Jakarta EE** — lập trình web/enterprise
 > (Servlet/JSP, Spring/Spring Boot, REST API, ORM...), xây dựng trực tiếp trên nền kiến thức Tập 1.
 
+## Đọc và chạy thử trong 5 phút
+
+1. Đọc [Chương 2](https://phamtuanchip.github.io/java_book/ch02-cai-dat-moi-truong.html) để cài
+   JDK 21 theo mốc sách, hoặc xem ghi chú nếu máy đã có JDK 25.
+2. Từ checkout, chạy `cd code/ch03-hello-world` rồi `java HelloWorld.java`. Đầu ra:
+   `Xin chao, Java!`.
+3. Muốn kiểm một nhóm ví dụ không cần dependency ngoài JDK: chạy `bash tools/smoke-code.sh`
+   từ gốc repo. Đây là kiểm nhanh các chương đại diện, không phải toàn bộ ví dụ hay dự án JDBC.
+
+Ghi chú cho bản đọc offline: HTML dựng lại bằng `npm ci && npm run build`. PDF được build riêng;
+kiểm ngày hoặc commit phát hành nếu cần đối chiếu PDF với HTML.
+
 ## 1. Mục tiêu
 
 - Dạy lập trình Java từ **con số 0** — không giả định người đọc từng lập trình hay biết OOP.

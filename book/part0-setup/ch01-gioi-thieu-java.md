@@ -74,9 +74,9 @@ graph LR
 Khác với ngôn ngữ biên dịch trực tiếp ra mã máy (như C/C++, biên dịch ra file `.exe` chỉ chạy được
 trên đúng hệ điều hành đã biên dịch), Java biên dịch ra **bytecode** — một dạng mã trung gian độc
 lập hệ điều hành. Chính JVM (khác nhau theo từng OS) mới là thứ chuyển bytecode thành lệnh máy thực
-sự tại thời điểm chạy. Đánh đổi: Java thường chạy chậm hơn một chút so với code biên dịch thẳng ra
-máy (dù JVM hiện đại có JIT compiler tối ưu hoá rất mạnh), nhưng đổi lại bạn không phải biên dịch
-lại code cho từng hệ điều hành.
+sự tại thời điểm chạy. Đánh đổi: Java cần một JVM tương thích trên mỗi hệ điều hành. Chương trình nhỏ có thể tốn thời gian khởi động
+và làm nóng JIT; hiệu năng sau khi chạy ổn định phụ thuộc bài toán, cấu hình và cách đo. Không thể
+xếp Java và C/C++ nhanh chậm chỉ dựa trên cách biên dịch.
 
 ## Hệ sinh thái Java
 
@@ -91,14 +91,15 @@ lại code cho từng hệ điều hành.
 
 ## Phiên bản Java và bản LTS
 
-Java phát hành phiên bản mới mỗi 6 tháng, nhưng không phải bản nào cũng đáng dùng lâu dài. Oracle
-đánh dấu một số bản là **LTS (Long-Term Support)** — được hỗ trợ và vá lỗi trong nhiều năm, phù hợp
-để học và dùng trong dự án thật. Các bản LTS gần đây: Java 8, 11, 17, 21.
+**Mốc rà soát: 05/12/2026.** Java 25 là bản LTS mới hơn theo
+[lộ trình Java SE của Oracle](https://www.oracle.com/java/technologies/java-se-support-roadmap.html);
+thời hạn hỗ trợ và điều kiện phân phối cụ thể còn tùy bản build và nhà cung cấp.
 
-Sách này dùng **Java 21 (LTS)** làm chuẩn cho toàn bộ code mẫu, vì đây là bản LTS mới nhất tại thời
-điểm biên soạn, có đầy đủ các tính năng hiện đại sẽ học ở Phần 6 (record, pattern matching, virtual
-thread...). Những chương dùng tính năng chỉ có ở Java 21 sẽ ghi chú rõ để bạn biết nếu đang dùng
-bản cũ hơn (ví dụ Java 8 hoặc Java 17) thì phần nào không chạy được.
+**Các bài trong sách vẫn lấy Java 21 LTS làm mốc.** Nếu bạn cài mới chỉ để học theo sách, dùng bản
+JDK 21 đã cập nhật để lời giải và ví dụ khớp nhau. Nếu máy đã có JDK 25, không cần hạ ngay: thử
+ví dụ đầu tiên ở Chương 2; với nhiều bài Java thuần, có thể dùng `javac --release 21` để buộc trình
+biên dịch kiểm theo API và mức ngôn ngữ Java 21. Điều đó không thay thế việc kiểm từng bài Maven,
+Gradle hoặc thư viện trên JDK bạn đang dùng.
 
 ## Bài tập
 

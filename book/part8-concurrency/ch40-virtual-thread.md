@@ -36,8 +36,8 @@ virtualThread.join();
 ```
 
 **Virtual thread** (Java 21+, chính thức ổn định) là một loại thread **do JVM tự quản lý**, không
-ánh xạ trực tiếp 1-1 với thread hệ điều hành. JVM có thể tạo ra **hàng triệu** virtual thread mà
-không gặp vấn đề tài nguyên như platform thread, vì nhiều virtual thread **chia sẻ chung** một số
+ánh xạ trực tiếp 1-1 với thread hệ điều hành. JVM có thể quản lý nhiều virtual thread hơn platform thread trong một số tải, vì nhiều virtual
+thread **chia sẻ chung** một số
 lượng nhỏ platform thread thực sự bên dưới — khi một virtual thread đang **chờ** (ví dụ chờ I/O),
 JVM "gỡ" nó khỏi platform thread bên dưới, để platform thread đó rảnh ra phục vụ virtual thread
 khác đang cần chạy, rồi "gắn lại" khi virtual thread ban đầu có việc để tiếp tục.
@@ -60,7 +60,9 @@ try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
 Khác với `Executors.newFixedThreadPool(4)` ở Chương 39 (giới hạn cố định số lượng thread thực sự
 được tạo), `newVirtualThreadPerTaskExecutor()` tạo **một virtual thread mới cho mỗi tác vụ**, không
 giới hạn số lượng cố định — vì virtual thread "rẻ" hơn platform thread rất nhiều, cách tiếp cận này
-khả thi ở quy mô hàng chục nghìn tác vụ đồng thời mà `newFixedThreadPool` không đáp ứng nổi.
+có thể giảm thời gian xếp hàng trong bài mô phỏng. Fixed thread pool vẫn xử lý được các tác vụ,
+nhưng giới hạn số việc đang chạy. Với ứng dụng thật, vẫn phải giới hạn kết nối DB, số request
+đồng thời đến dịch vụ khác và bộ nhớ; một virtual thread không làm DB có thêm kết nối.
 
 Từ Java 19, `ExecutorService` cũng implements `AutoCloseable` (Chương 21) — dùng được trong
 `try-with-resources`, tự động chờ mọi tác vụ đã nộp hoàn thành rồi mới đóng pool khi ra khỏi khối
@@ -103,10 +105,11 @@ không giải quyết vấn đề *tốc độ tính toán*.
 - **Chạy code Chương này trên Java cũ hơn 21** — `Thread.ofVirtual()` và
   `newVirtualThreadPerTaskExecutor()` không tồn tại ở các bản Java cũ hơn, lỗi biên dịch
   `cannot find symbol`. Xác nhận `java -version` cho ra bản 21 trở lên trước khi chạy.
-- **Đồng bộ hoá (`synchronized`, Chương 38) quá rộng trên virtual thread trong khối lượng lớn** —
-  một số kỹ thuật đồng bộ hoá cũ có thể làm giảm bớt lợi ích của virtual thread trong tình huống cụ
-  thể (chi tiết kỹ thuật sâu, nằm ngoài phạm vi sách nhập môn — chỉ cần biết đây là điều cần lưu ý
-  khi làm việc ở quy mô rất lớn trong thực tế).
+- **Nhầm giới hạn của Java 21 với Java mới hơn.** Trên Java 21, nếu virtual thread thực hiện thao
+  tác chặn khi đang giữ monitor `synchronized`, nó có thể giữ luôn carrier thread (*pinning*).
+  Từ Java 24, [JEP 491](https://openjdk.org/jeps/491) bỏ phần lớn pinning do monitor; các trường
+  hợp liên quan đến native code vẫn có thể pin. Đừng thay khóa một cách máy móc. Đo lại trên
+  đúng JDK đích, và đừng giữ khóa lâu qua thao tác I/O nếu có thể thu hẹp phạm vi khóa.
 - **Tưởng virtual thread thay thế hoàn toàn `ExecutorService`/`CompletableFuture` (Chương 39)** —
   virtual thread là một **loại thread mới**, vẫn dùng chung với các API đã học ở Chương 39, không
   phải một mô hình lập trình hoàn toàn khác cần học lại từ đầu.
